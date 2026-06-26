@@ -1,0 +1,33 @@
+
+:root {
+
+  --color-purple-dark: #2C2286;
+  --color-purple-light: #E5E1FB; 
+  --color-purple-transitory: #2C2286;
+  --color-purple-light-alternative: #C8C5EB;
+  --color-text-primary: #453F62;
+  --color-hyperlink: #257998;
+  --font-body: "Instrument Sans", sans-serif;
+
+}
+
+.nerko-one-regular {
+  font-family: "Nerko One", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary)
+}
+
+a {
+  color: var(--color-text-primary)
+}
+
+input::placeholder {
+  color: var(--color-text-transitory);
+  opacity: 0.25;
+}
+
