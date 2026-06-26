@@ -1,6 +1,8 @@
 
 function validatePassword(password) {
 
+  // Check password meets each regex test in this array of objects for password complexity requirements
+
   const rules = [
     { test: /.{8,}/, message: 'Your password must have at least 8 characters' },
     { test: /[a-z]/, message: 'Your password must have at least 1 lowercase letter' },
@@ -13,13 +15,16 @@ function validatePassword(password) {
 
 }
 
-
 function register() {
+
+  // Gets values from sign-up.html divs and creates object to store in localStorage
 
   const username = document.getElementById('username').value.trim();
   const password = document.getElementById('password').value;
   const password_confirmation = document.getElementById('password_confirmation').value;
   const error = document.getElementById('error');
+
+  // Make sure the user fills in all fields
 
   if (!username || !password) {
     error.textContent = 'You have incomplete fields';
@@ -40,6 +45,8 @@ function register() {
     return;
   }
 
+  // For sign-up the user must type their password twice
+
   if (password !== password_confirmation) {
     error.textContent = 'Your passwords do not match';
     return;
@@ -52,6 +59,8 @@ function register() {
 }
 
 function login() {
+
+  // Also get divs but from log-in.html and verify against localStorage to find account
 
   const username = document.getElementById('username').value.trim();
   const password = document.getElementById('password').value;
@@ -73,3 +82,4 @@ function login() {
   window.location.href = 'index.html';
 
 }
+

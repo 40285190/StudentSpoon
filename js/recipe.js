@@ -1,4 +1,6 @@
 
+// Get recipe ID from search param and then lookup using data in recipes.js or localStorage 
+
 let allRecipes = getRecipes();
 
 const params = new URLSearchParams(window.location.search);

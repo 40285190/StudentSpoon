@@ -1,4 +1,6 @@
 
+// Reusabale components for navbar and recipe cards using HTML templating, create functions that can be re-used on every page where needed and reads information from previous scripts and js for recipe info
+
 function renderNavbar() {
 
   document.getElementById('navbar').innerHTML = `

@@ -1,4 +1,6 @@
 
+// Array of objects of all recipes, if none are found in localStorage then we inject this and build on-to it from there.
+
 const recipes = [
   {
     "id": 1,

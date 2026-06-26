@@ -1,4 +1,6 @@
 
+// 2 objects that store information for each tab/pill on challenges.html, switching them changes active URL search param which then dynamically injects different js.
+
 let allRecipes = getRecipes();
 
 const challenges = [

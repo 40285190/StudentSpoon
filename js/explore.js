@@ -2,12 +2,12 @@
 let allRecipes = getRecipes();
 let filtered = [...allRecipes];
 
+// call functions from components.js referenced in earlier script tag to render recipe cards, dynamically build grid
+
 async function render() {
 
-  console.log('s', filtered)
-
   renderRecipeCards(filtered, 'recipe-grid');
-  document.getElementById('results-count').textContent = `${filtered.length} Results`;
+  filtered.length > 1 ? document.getElementById('results-count').textContent = `${filtered.length} Results` : document.getElementById('results-count').textContent = `No Results`
 
 }
 
