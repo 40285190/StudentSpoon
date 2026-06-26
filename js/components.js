@@ -2,9 +2,7 @@
 // Reusabale components for navbar and recipe cards using HTML templating, create functions that can be re-used on every page where needed and reads information from previous scripts and js for recipe info
 
 function renderNavbar() {
-
   document.getElementById('navbar').innerHTML = `
-
     <style>
       nav {
         display: flex;
@@ -12,74 +10,125 @@ function renderNavbar() {
         padding: 0;
         background: var(--color-purple-light);
         justify-content: space-between;
+        align-items: center;
         padding: 10px 16px;
         border-radius: 29px;
         margin: 24px 16px;
-
+        position: relative;
       }
       #logo {
         display: flex;
-        align-items: center; 
+        align-items: center;
         gap: 8px;
         color: var(--color-purple-dark);
-        font-size: 36px
+        font-size: 36px;
+        text-decoration: none;
       }
       .nav-button {
         display: flex;
-        align-items: center; 
+        align-items: center;
         gap: 8px;
         background: var(--color-purple-dark);
         padding: 12px 16px;
         border-radius: 29px;
         color: var(--color-purple-light);
         text-decoration: none;
-
       }
-    .nav-button:hover {
-      background: color-mix(in srgb, var(--color-purple-dark) 50%, transparent);
-    }
-    .label {
-        font-weight: 600;
-    }
-    #navigation {
+      .nav-button:hover {
+        background: color-mix(in srgb, var(--color-purple-dark) 50%, transparent);
+      }
+      .label { font-weight: 600; }
+      #navigation {
         display: flex;
         align-items: center;
         gap: 16px;
         padding: 10px;
-    }
+      }
+      #hamburger {
+        display: none;
+        background: var(--color-purple-dark);
+        color: var(--color-purple-light);
+        border: none;
+        border-radius: 12px;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      #mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--color-purple-light);
+        border-radius: 16px;
+        padding: 12px;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 16px;
+        right: 16px;
+        z-index: 100;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      }
+      #mobile-menu.open { display: flex; }
+      #mobile-menu .nav-button { justify-content: flex-start; }
+
+      @media (max-width: 768px) {
+        #navigation { display: none; }
+        #hamburger { display: flex; }
+      }
     </style>
-    
+
     <nav>
-      
-      <div id='logo'>
+      <a id='logo' href='index.html'>
         <img src="public/assets/logo.svg" alt="Fork and Knife Logo in Dark Purple" width="32" height="36" />
         <span class='nerko-one-regular'>StudentSpoon</span>
-      </div>
-      
+      </a>
+
       <div id='navigation'>
-
         <a class='nav-button' href='index.html'>
-            <span class='material-symbols-rounded'>explore</span>
-            <span class='label'>Explore</span>
+          <span class='material-symbols-rounded'>explore</span>
+          <span class='label'>Explore</span>
         </a>
-
         <a class='nav-button' href='challenges.html'>
-            <span class='material-symbols-rounded'>trophy</span>
-            <span class='label'>Challenges</span>
+          <span class='material-symbols-rounded'>trophy</span>
+          <span class='label'>Challenges</span>
         </a>
-
         <a class='nav-button' href='add-recipe.html'>
-            <span class='material-symbols-rounded'>add</span>
-            <span class='label'>Add Recipe</span>
+          <span class='material-symbols-rounded'>add</span>
+          <span class='label'>Add Recipe</span>
         </a>
-
       </div>
-    
-    </nav>
 
+      <button id='hamburger' onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+        <span class='material-symbols-rounded'>menu</span>
+      </button>
+
+      <div id='mobile-menu'>
+        <a class='nav-button' href='index.html'>
+          <span class='material-symbols-rounded'>explore</span>
+          <span class='label'>Explore</span>
+        </a>
+        <a class='nav-button' href='challenges.html'>
+          <span class='material-symbols-rounded'>trophy</span>
+          <span class='label'>Challenges</span>
+        </a>
+        <a class='nav-button' href='add-recipe.html'>
+          <span class='material-symbols-rounded'>add</span>
+          <span class='label'>Add Recipe</span>
+        </a>
+      </div>
+    </nav>
   `;
 
-
+  // close menu when clicking outside
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobile-menu');
+    const hamburger = document.getElementById('hamburger');
+    if (menu && hamburger && !menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
 }
 
 renderNavbar();
